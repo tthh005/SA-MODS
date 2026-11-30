@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>SA MODS — модификации для GTA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>SA</span> MODS</a>
+    <nav>
+      <a href="#mods">Моды</a><a href="#cars">Машины</a><a href="#skins">Скины</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn ghost" id="loginOpen">Войти</button>
+      <button class="btn red" id="registerOpen">Регистрация</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">GTA MODIFICATION COMMUNITY</p>
+        <h1>ТВОЯ ИГРА.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+        <p class="hero-copy">Лучшие машины, скины и модификации для San Andreas — в одном месте.</p>
+        <a class="btn red big" href="#mods">Смотреть моды <span>→</span></a>
+      </div>
+      <div class="hero-mark">SA<span>+</span></div>
+      <div class="hero-lines"></div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="modsCount">6</strong><span>МОДИФИКАЦИЙ</span></div>
+      <div><strong>2</strong><span>КАТЕГОРИИ</span></div>
+      <div><strong>100%</strong><span>ДЛЯ ФАНАТОВ GTA</span></div>
+    </section>
+
+    <section class="section" id="mods">
+      <div class="section-head">
+        <div><p class="eyebrow">КАТАЛОГ</p><h2>ПОПУЛЯРНЫЕ <span>МОДЫ</span></h2></div>
+        <div class="filters">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск модов..."></label>
+          <select id="categoryFilter" aria-label="Категория">
+            <option value="all">Все категории</option><option value="car">Машины</option><option value="skin">Скины</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips">
+        <button class="chip active" data-filter="all">Все</button>
+        <button class="chip" data-filter="car">Машины</button>
+        <button class="chip" data-filter="skin">Скины</button>
+      </div>
+      <div class="mod-grid" id="modGrid"></div>
+      <p class="empty hidden" id="emptyState">Ничего не найдено. Попробуй изменить запрос.</p>
+    </section>
+
+    <section class="join-banner">
+      <div><p class="eyebrow">ТВОЙ МОД — В КАТАЛОГЕ</p><h2>ЕСТЬ ЧТО ДОБАВИТЬ?</h2><p>Зарегистрируйся и участвуй в жизни сообщества SA MODS.</p></div>
+      <button class="btn red" id="joinOpen">Присоединиться <span>→</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span>SA</span> MODS</a><p>Фанатский каталог модификаций. Неофициальный проект сообщества.</p><span>© <span id="year"></span> SA MODS</span></footer>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal">
+      <button class="close" data-close="authModal">×</button>
+      <p class="eyebrow">SA MODS ACCOUNT</p><h2 id="authTitle">ВХОД</h2>
+      <form id="authForm">
+        <label>Имя пользователя<input id="authName" required minlength="3" autocomplete="username" placeholder="Например, Player123"></label>
+        <label>Пароль<input id="authPassword" required minlength="4" type="password" autocomplete="current-password" placeholder="Не менее 4 символов"></label>
+        <button class="btn red full" id="authSubmit">Войти</button>
+      </form>
+      <p class="switch-auth" id="authSwitch">Нет аккаунта? <button id="switchToRegister">Зарегистрироваться</button></p>
+      <p class="fineprint">Демо-режим: данные сохраняются только в этом браузере.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal detail-modal">
+      <button class="close" data-close="detailModal">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal admin-modal">
+      <button class="close" data-close="adminModal">×</button>
+      <p class="eyebrow">CONTROL CENTER</p><h2>АДМИН-ПАНЕЛЬ</h2>
+      <p class="muted">Добавляй модификации в локальный каталог. Изменения видны в этом браузере.</p>
+      <form id="addModForm" class="admin-form">
+        <label>Название<input id="modName" required placeholder="Например, BMW M5"></label>
+        <label>Категория<select id="modCategory"><option value="car">Машина</option><option value="skin">Скин</option></select></label>
+        <label>Изображение (URL)<input id="modImage" type="url" placeholder="https://..."></label>
+        <label>Ссылка на скачивание<input id="modDownload" type="url" placeholder="https://..."></label>
+        <label>Описание<textarea id="modDescription" required rows="3" placeholder="Краткое описание мода"></textarea></label>
+        <button class="btn red full">Добавить мод</button>
+      </form>
+      <div class="admin-bottom"><button class="btn ghost" id="resetDemo">Сбросить демо-каталог</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
